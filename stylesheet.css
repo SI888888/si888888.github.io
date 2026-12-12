@@ -29,19 +29,94 @@ body {
   font: 15px/1.43 Lato, Helvetica, Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
-.face-background { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
-.face-tile {
-  position: absolute;
+.sticker-strip {
+  display: grid;
+  grid-template-columns: repeat(2, var(--sticker-size));
+  justify-content: center;
+  gap: 18px;
+  margin: 20px 0;
+}
+.sticker-strip:empty { display: none; }
+.photo-sticker {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--sticker-size);
   aspect-ratio: 1;
-  border: 2px solid rgba(255,255,255,.94);
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid #fff;
   border-radius: 50%;
-  background-image: url("images/smile-face.webp");
-  background-size: 132% 132%;
-  background-position: right top;
-  background-repeat: no-repeat;
-  opacity: .23;
-  box-shadow: 0 3px 18px rgba(26,32,38,.14);
-  transform: translate(-50%, -50%) rotate(var(--tilt));
+  background: #fbf2e8;
+  color: #4d302d;
+  box-shadow: 0 3px 12px rgb(38 22 19 / .16);
+  cursor: pointer;
+}
+.photo-sticker:focus-visible { outline: 3px solid #1269bc; outline-offset: 4px; }
+.photo-sticker.is-peeled { cursor: default; }
+.sticker-photo, .sticker-photo::before, .sticker-photo::after {
+  position: absolute;
+  inset: 0;
+}
+.sticker-photo {
+  border-radius: 50%;
+  background: #503a32;
+  transform-origin: bottom left;
+}
+.sticker-photo::before {
+  content: "";
+  border-radius: 50%;
+  background: url("images/smile-face.webp") right top / 123% 123% no-repeat;
+  filter: saturate(1.4) brightness(1.13);
+  transform: rotate(var(--sticker-tilt));
+}
+.sticker-photo::after {
+  content: "";
+  background: linear-gradient(135deg, #fff9ee 75%, #e2cdbc 83%, #fff9ee 91%, #bda38e);
+  clip-path: polygon(100% 0, 100% 0, 100% 0);
+  transition: clip-path 180ms ease;
+}
+.photo-sticker:is(:hover, :focus-visible):not(.is-peeled) .sticker-photo::after {
+  clip-path: polygon(100% 0, 100% 38%, 62% 0);
+}
+.is-peeled .sticker-photo {
+  animation: peel-photo 540ms ease-in forwards;
+}
+.is-peeled .sticker-photo::after {
+  animation: peel-curl 540ms ease-in forwards;
+}
+@keyframes peel-photo {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  65% { clip-path: polygon(0 0, 28% 0, 100% 72%, 0 100%); }
+  100% { clip-path: polygon(0 88%, 0 88%, 12% 100%, 0 100%); transform: rotate(-20deg); opacity: 0; }
+}
+@keyframes peel-curl {
+  0% { clip-path: polygon(100% 0, 100% 38%, 62% 0); }
+  65% { clip-path: polygon(28% 0, 100% 72%, 41% 60%); }
+  100% { clip-path: polygon(0 88%, 12% 100%, 0 100%); }
+}
+.sticker-note {
+  visibility: hidden;
+  max-width: 88%;
+  padding: 2px;
+  font: 700 clamp(16px, 2vw, 22px)/1.16 Lato, sans-serif;
+  text-wrap: balance;
+}
+.is-peeled .sticker-note { visibility: visible; }
+.sticker-hint {
+  margin: 10px 0 0;
+  color: #625650;
+  font-size: 13px;
+  text-align: center;
+}
+.sticker-feedback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .bio-text, main > section, footer { position: relative; }
 .bio-text::before, main > section::before, footer::before {
@@ -58,7 +133,14 @@ body {
 }
 a { color: #1269bc; text-decoration: none; }
 a:is(:hover, :focus-visible) { color: #ac5200; text-decoration: underline; }
-.page { position: relative; z-index: 1; max-width: 816px; padding: 12px 8px 24px; margin: auto; }
+.page {
+  --sticker-size: min(39vw, clamp(120px, 26vw, 146px));
+  position: relative;
+  z-index: 1;
+  max-width: 816px;
+  padding: 12px 8px 24px;
+  margin: auto;
+}
 .bio { display: flex; align-items: center; }
 .bio-text { width: 66%; padding: 2.5%; }
 .bio-photo { width: 34%; padding: 2.5%; }
@@ -88,7 +170,6 @@ footer { text-align: right; font-size: 13px; padding: 20px 20px 0; color: #555; 
 
 @media (max-width: 650px) {
   .page { padding: 20px; }
-  .face-tile { opacity: .21; }
   .bio-text::before, main > section::before, footer::before {
     inset-inline: -14px;
     mask-image:
@@ -107,4 +188,31 @@ footer { text-align: right; font-size: 13px; padding: 20px 20px 0; color: #555; 
   .paper-info > :nth-child(n+3) { grid-column: 1 / -1; }
   .paper-desc { margin-top: 2px; }
   footer { padding: 10px 0; }
+}
+
+@media (width >= 690px) {
+  .sticker-strip[data-count="4"] { grid-template-columns: repeat(4, var(--sticker-size)); }
+}
+
+@media (width >= 1180px) {
+  .page {
+    --sticker-size: clamp(156px, 12vw, 190px);
+    --sticker-gutter-center: calc((100vw - 100%) / 4);
+    min-height: calc(4 * (var(--sticker-size) + 32px));
+  }
+  .sticker-strip, .sticker-strip[data-count="4"] { display: contents; }
+  .photo-sticker {
+    --sticker-offset: -6px;
+    position: absolute;
+    top: calc(12.5% + var(--sticker-row) * 25%);
+    left: calc(var(--sticker-offset) - var(--sticker-gutter-center));
+    transform: translate(-50%, -50%);
+  }
+  .photo-sticker--right { left: calc(100% + var(--sticker-gutter-center) - var(--sticker-offset)); }
+  .photo-sticker--offset { --sticker-offset: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-photo::after { transition: none; }
+  .is-peeled .sticker-photo { display: none; }
 }

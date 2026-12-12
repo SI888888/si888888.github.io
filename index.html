@@ -6,46 +6,9 @@
   <title>Sirui Li</title>
   <meta name="author" content="Sirui Li">
   <meta name="description" content="Sirui Li studies robot learning, dexterous manipulation, multimodal perception, and 3D vision.">
-  <link rel="stylesheet" href="stylesheet.css?v=7">
+  <link rel="stylesheet" href="stylesheet.css?v=8">
 </head>
 <body>
-  <div class="face-background" aria-hidden="true"></div>
-  <script>
-    const faceLayer = document.querySelector(".face-background");
-
-    function arrangeFaces() {
-      const { clientWidth: width, clientHeight: height } = faceLayer;
-      const compact = width <= 650;
-      const columns = Math.max(2, Math.round(width / (compact ? 115 : 144)));
-      const rows = Math.max(2, Math.round(height / (compact ? 105 : 130)));
-      const edge = compact ? 26 : 54;
-      const faces = document.createDocumentFragment();
-      let seed = 827;
-
-      function random() {
-        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-        return seed / 4294967296;
-      }
-
-      for (let row = 0; row < rows; row++) {
-        for (let column = 0; column < columns; column++) {
-          const x = edge + column * (width - 2 * edge) / (columns - 1);
-          const y = edge + row * (height - 2 * edge) / (rows - 1);
-          const face = document.createElement("span");
-          face.className = "face-tile";
-          face.style.left = `${x + (random() - 0.5) * 48}px`;
-          face.style.top = `${y + (random() - 0.5) * 48}px`;
-          face.style.width = `${(compact ? 78 : 100) + random() * (compact ? 32 : 50)}px`;
-          face.style.setProperty("--tilt", `${(random() - 0.5) * 88}deg`);
-          faces.appendChild(face);
-        }
-      }
-
-      faceLayer.replaceChildren(faces);
-    }
-
-    new ResizeObserver(arrangeFaces).observe(faceLayer);
-  </script>
   <main class="page">
     <header class="bio">
       <div class="bio-photo">
@@ -105,9 +68,11 @@
           <a href="https://github.com/SI888888">GitHub</a> /
           <a href="https://www.linkedin.com/in/siruili3333/">LinkedIn</a>
         </nav>
+        <p class="sticker-hint" hidden>Peel a photo for a little encouragement.</p>
       </div>
 
     </header>
+    <div class="sticker-strip" data-count="2"></div>
 
     <section aria-labelledby="research-interests">
       <div class="section-header">
@@ -120,6 +85,7 @@
         </ul>
       </div>
     </section>
+    <div class="sticker-strip" data-count="2"></div>
 
     <section aria-labelledby="selected-publications">
       <div class="section-header">
@@ -159,7 +125,10 @@
       </div>
     </section>
 
+    <div class="sticker-strip" data-count="4"></div>
+    <span class="sticker-feedback" role="status"></span>
     <footer>Website adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.</footer>
   </main>
+  <script src="stickers.js" defer></script>
 </body>
 </html>
