@@ -6,29 +6,64 @@
   <title>Sirui Li</title>
   <meta name="author" content="Sirui Li">
   <meta name="description" content="Sirui Li studies robot learning, dexterous manipulation, multimodal perception, and 3D vision.">
-  <link rel="stylesheet" href="stylesheet.css?v=5">
+  <link rel="stylesheet" href="stylesheet.css?v=6">
 </head>
 <body>
-  <div class="emoji-rain" aria-hidden="true">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 2%; --size: 56px; --duration: 21s; --delay: -15s; --drift: 38px; --start-turn: -27deg; --end-turn: 305deg; --resting-y: 8vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 8%; --size: 43px; --duration: 27s; --delay: -5s; --drift: -24px; --start-turn: 16deg; --end-turn: -410deg; --resting-y: 35vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 14%; --size: 63px; --duration: 24s; --delay: -20s; --drift: 31px; --start-turn: 39deg; --end-turn: 570deg; --resting-y: 68vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 20%; --size: 47px; --duration: 29s; --delay: -11s; --drift: 46px; --start-turn: -12deg; --end-turn: -295deg; --resting-y: 17vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 26%; --size: 54px; --duration: 19s; --delay: -8s; --drift: -38px; --start-turn: 24deg; --end-turn: 460deg; --resting-y: 54vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 32%; --size: 40px; --duration: 25s; --delay: -19s; --drift: 28px; --start-turn: -35deg; --end-turn: -535deg; --resting-y: 87vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 38%; --size: 68px; --duration: 30s; --delay: -3s; --drift: -42px; --start-turn: 10deg; --end-turn: 385deg; --resting-y: 27vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 44%; --size: 45px; --duration: 22s; --delay: -13s; --drift: 34px; --start-turn: -20deg; --end-turn: -650deg; --resting-y: 74vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 50%; --size: 58px; --duration: 26s; --delay: -22s; --drift: 43px; --start-turn: 31deg; --end-turn: 330deg; --resting-y: 43vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 56%; --size: 42px; --duration: 20s; --delay: -7s; --drift: -32px; --start-turn: -9deg; --end-turn: -470deg; --resting-y: 92vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 62%; --size: 65px; --duration: 28s; --delay: -17s; --drift: 26px; --start-turn: 21deg; --end-turn: 520deg; --resting-y: 13vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 68%; --size: 48px; --duration: 23s; --delay: -10s; --drift: -46px; --start-turn: -31deg; --end-turn: -365deg; --resting-y: 61vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 74%; --size: 60px; --duration: 31s; --delay: -25s; --drift: 39px; --start-turn: 13deg; --end-turn: 600deg; --resting-y: 31vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 80%; --size: 44px; --duration: 18s; --delay: -2s; --drift: -27px; --start-turn: -18deg; --end-turn: -440deg; --resting-y: 80vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 86%; --size: 67px; --duration: 27s; --delay: -14s; --drift: 48px; --start-turn: 34deg; --end-turn: 415deg; --resting-y: 48vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 92%; --size: 50px; --duration: 24s; --delay: -9s; --drift: -35px; --start-turn: -25deg; --end-turn: -585deg; --resting-y: 5vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 97%; --size: 41px; --duration: 32s; --delay: -23s; --drift: 21px; --start-turn: 7deg; --end-turn: 350deg; --resting-y: 98vh">
-    <img class="falling-face" src="images/smile-face.webp" alt="" style="--x: 35%; --size: 52px; --duration: 20s; --delay: -18s; --drift: -41px; --start-turn: 28deg; --end-turn: -500deg; --resting-y: 23vh">
-  </div>
+  <div class="emoji-rain" aria-hidden="true"></div>
+  <script>
+    const facePositions = [
+      [1, 1, 88, -23],
+      [32, 0, 74, 17],
+      [67, 3, 96, -9],
+      [94, 2, 80, 28],
+      [14, 5, 70, 12],
+      [48, 7, 90, -32],
+      [82, 8, 76, 21],
+      [4, 12, 98, 14],
+      [28, 15, 78, -18],
+      [61, 13, 85, 35],
+      [95, 17, 92, -27],
+      [13, 20, 74, -6],
+      [43, 23, 100, 24],
+      [77, 21, 78, -33],
+      [1, 27, 82, 31],
+      [34, 29, 88, -17],
+      [68, 31, 70, 8],
+      [91, 28, 100, -22],
+      [15, 36, 94, 20],
+      [50, 34, 77, -29],
+      [82, 39, 88, 13],
+      [2, 44, 75, -11],
+      [31, 45, 104, 27],
+      [63, 46, 80, -24],
+      [94, 48, 92, 16],
+      [12, 53, 86, -34],
+      [47, 56, 73, 11],
+      [77, 58, 98, -14],
+      [1, 64, 96, 22],
+      [34, 63, 74, -27],
+      [65, 66, 89, 33],
+      [94, 68, 79, -6],
+      [15, 75, 90, 15],
+      [49, 78, 76, -19],
+      [82, 79, 103, 25],
+      [3, 88, 81, -31],
+      [31, 91, 95, 9],
+      [62, 94, 78, 24],
+      [93, 91, 90, -16],
+      [51, 98, 86, 32]
+    ];
+    const faceLayer = document.querySelector(".emoji-rain");
+    facePositions.forEach(([x, y, size, tilt]) => {
+      const face = document.createElement("span");
+      face.className = "face-tile";
+      face.style.setProperty("--x", `${x}%`);
+      face.style.setProperty("--y", `${y}%`);
+      face.style.setProperty("--size", `${size}px`);
+      face.style.setProperty("--tilt", `${tilt}deg`);
+      faceLayer.appendChild(face);
+    });
+  </script>
   <main class="page">
     <header class="bio">
       <div class="bio-photo">
