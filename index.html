@@ -3,88 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sirui Li | Robot Learning</title>
+  <title>Sirui Li | University of Pennsylvania</title>
+  <meta name="author" content="Sirui Li">
   <meta name="description" content="Sirui Li studies robot learning, dexterous manipulation, multimodal perception, and 3D vision.">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #faf9f5;
-      color: #14233c;
-      font-family: system-ui, sans-serif;
-    }
-    main {
-      width: min(90%, 980px);
-      margin: auto;
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: 3rem 0;
-      display: grid;
-      grid-template-columns: 1.28fr 1fr;
-      gap: 6%;
-      align-items: center;
-    }
-    h1 {
-      font: 400 clamp(4.5rem, 9vw, 7rem)/1.05 Georgia, serif;
-      letter-spacing: -.035em;
-      margin: 0;
-    }
-    p {
-      max-width: 39ch;
-      margin: 1.4rem 0 2rem;
-      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-      line-height: 1.6;
-      color: #394861;
-    }
-    a {
-      color: #174dba;
-      font-weight: 550;
-      text-underline-offset: .32em;
-    }
-    a:hover, a:focus-visible { color: #963e18; }
-    svg { width: 100%; display: block; }
-    @media (max-width: 700px) {
-      main {
-        width: min(84%, 440px);
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        align-content: center;
-      }
-      svg { grid-row: 1; width: min(77%, 245px); margin: auto; }
-    }
-  </style>
+  <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
-  <main>
-    <div>
-      <h1>Sirui Li</h1>
-      <p>I study how robots learn dexterous manipulation from human demonstrations. My work combines 3D vision and touch to help robots perceive and handle objects.</p>
-      <a href="https://github.com/SI888888">GitHub <span aria-hidden="true">↗</span></a>
-    </div>
-    <svg viewBox="-180 -165 360 330" aria-hidden="true" fill="none" stroke="#2254b4" stroke-width="1.1">
-      <defs>
-        <ellipse id="ring" cx="84" cy="0" rx="60" ry="31" transform="rotate(34 84 0)"/>
-        <g id="arc">
-          <use href="#ring"/>
-          <use href="#ring" transform="rotate(5)"/>
-          <use href="#ring" transform="rotate(10)"/>
-          <use href="#ring" transform="rotate(15)"/>
-          <use href="#ring" transform="rotate(20)"/>
-          <use href="#ring" transform="rotate(25)"/>
-        </g>
-        <g id="quarter">
-          <use href="#arc"/>
-          <use href="#arc" transform="rotate(30)"/>
-          <use href="#arc" transform="rotate(60)"/>
-        </g>
-      </defs>
-      <g transform="rotate(-31) scale(1.18 .83)">
-        <use href="#quarter"/>
-        <use href="#quarter" transform="rotate(90)"/>
-        <use href="#quarter" transform="rotate(180)"/>
-        <use href="#quarter" transform="rotate(270)"/>
-      </g>
-    </svg>
+  <main class="page">
+    <header class="bio">
+      <div class="bio-text">
+        <h1 class="name">Sirui Li</h1>
+        <p>I'm a master's student in Computer and Information Science at the
+          <a href="https://www.cis.upenn.edu/">University of Pennsylvania</a>.
+          I'm also a research intern at Tsinghua University, working with Prof. Xueyan Zou.</p>
+        <p>I studied computer science and mathematics at the
+          <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a>.</p>
+        <nav class="bio-links" aria-label="Contact and profiles">
+          <a href="mailto:sli888@engineering.upenn.edu">Email</a> /
+          <a href="https://github.com/SI888888">GitHub</a> /
+          <a href="https://www.linkedin.com/in/siruili3333/">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="bio-photo">
+        <a href="images/sirui-li.jpg"><img src="images/sirui-li.jpg" alt="Sirui Li" width="998" height="1216"></a>
+      </div>
+    </header>
+
+    <section aria-labelledby="research">
+      <div class="section-header">
+        <h2 id="research">Research</h2>
+        <p>I study how robots learn dexterous manipulation from human demonstrations, with a focus on vision and touch.</p>
+      </div>
+      <div class="papers">
+        <article class="paper">
+          <div class="paper-media">
+            <img src="images/grasp.jpeg" width="331" height="338" alt="A dexterous robot hand approaching a piggy bank">
+          </div>
+          <div class="paper-info">
+            <h3 class="papertitle"><a href="https://openreview.net/forum?id=hZonlJHsvT">∂O<sub>θ</sub>: Action-Differentiable Neural Objects</a></h3>
+            <div class="paper-authors">Shaoqiu&nbsp;Zhang, Jingchen&nbsp;Nie, Jiaxin&nbsp;Wu, Tianshu&nbsp;Tang, <strong>Sirui&nbsp;Li</strong>, Guangqi&nbsp;Jiang, Xueyan&nbsp;Zou</div>
+            <div><em>CoRL 2026 Workshop · Do Robots Need World Models?</em></div>
+            <div class="paper-links">
+              <a href="https://openreview.net/forum?id=hZonlJHsvT">OpenReview</a> /
+              <a href="https://do-robots-need-world-models.github.io/#accepted-papers">Workshop</a>
+            </div>
+            <p class="paper-desc">We use gradients from learned 3D models to optimize robotic grasps and generate demonstrations for policy learning.</p>
+          </div>
+        </article>
+        <article class="paper">
+          <div class="paper-media">
+            <img src="images/star.png" width="672" height="692" alt="Human and robot skeleton sequences from the STAR interaction dataset evaluation">
+          </div>
+          <div class="paper-info">
+            <h3 class="papertitle"><a href="https://doi.org/10.1109/TMM.2026.3660144">STAR: Skeletal Token Alignment and Rearrangement for Interaction Recognition</a></h3>
+            <div class="paper-authors">Yuhang&nbsp;Wen, Mengyuan&nbsp;Liu, Zixuan&nbsp;Tang, Junsong&nbsp;Yuan, <strong>Sirui&nbsp;Li</strong>, Beichen&nbsp;Ding</div>
+            <div><em>IEEE Transactions on Multimedia</em>, 2026</div>
+            <div class="paper-links">
+              <a href="https://doi.org/10.1109/TMM.2026.3660144">Paper</a> /
+              <a href="https://github.com/Necolizer/STAR">Code</a>
+            </div>
+            <p class="paper-desc">STAR learns from RGB video and skeletal motion to recognize interactions using only skeletons at inference time.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>Website adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.</footer>
   </main>
 </body>
 </html>
