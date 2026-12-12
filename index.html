@@ -6,63 +6,45 @@
   <title>Sirui Li</title>
   <meta name="author" content="Sirui Li">
   <meta name="description" content="Sirui Li studies robot learning, dexterous manipulation, multimodal perception, and 3D vision.">
-  <link rel="stylesheet" href="stylesheet.css?v=6">
+  <link rel="stylesheet" href="stylesheet.css?v=7">
 </head>
 <body>
-  <div class="emoji-rain" aria-hidden="true"></div>
+  <div class="face-background" aria-hidden="true"></div>
   <script>
-    const facePositions = [
-      [1, 1, 88, -23],
-      [32, 0, 74, 17],
-      [67, 3, 96, -9],
-      [94, 2, 80, 28],
-      [14, 5, 70, 12],
-      [48, 7, 90, -32],
-      [82, 8, 76, 21],
-      [4, 12, 98, 14],
-      [28, 15, 78, -18],
-      [61, 13, 85, 35],
-      [95, 17, 92, -27],
-      [13, 20, 74, -6],
-      [43, 23, 100, 24],
-      [77, 21, 78, -33],
-      [1, 27, 82, 31],
-      [34, 29, 88, -17],
-      [68, 31, 70, 8],
-      [91, 28, 100, -22],
-      [15, 36, 94, 20],
-      [50, 34, 77, -29],
-      [82, 39, 88, 13],
-      [2, 44, 75, -11],
-      [31, 45, 104, 27],
-      [63, 46, 80, -24],
-      [94, 48, 92, 16],
-      [12, 53, 86, -34],
-      [47, 56, 73, 11],
-      [77, 58, 98, -14],
-      [1, 64, 96, 22],
-      [34, 63, 74, -27],
-      [65, 66, 89, 33],
-      [94, 68, 79, -6],
-      [15, 75, 90, 15],
-      [49, 78, 76, -19],
-      [82, 79, 103, 25],
-      [3, 88, 81, -31],
-      [31, 91, 95, 9],
-      [62, 94, 78, 24],
-      [93, 91, 90, -16],
-      [51, 98, 86, 32]
-    ];
-    const faceLayer = document.querySelector(".emoji-rain");
-    facePositions.forEach(([x, y, size, tilt]) => {
-      const face = document.createElement("span");
-      face.className = "face-tile";
-      face.style.setProperty("--x", `${x}%`);
-      face.style.setProperty("--y", `${y}%`);
-      face.style.setProperty("--size", `${size}px`);
-      face.style.setProperty("--tilt", `${tilt}deg`);
-      faceLayer.appendChild(face);
-    });
+    const faceLayer = document.querySelector(".face-background");
+
+    function arrangeFaces() {
+      const { clientWidth: width, clientHeight: height } = faceLayer;
+      const compact = width <= 650;
+      const columns = Math.max(2, Math.round(width / (compact ? 115 : 144)));
+      const rows = Math.max(2, Math.round(height / (compact ? 105 : 130)));
+      const edge = compact ? 26 : 54;
+      const faces = document.createDocumentFragment();
+      let seed = 827;
+
+      function random() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++) {
+          const x = edge + column * (width - 2 * edge) / (columns - 1);
+          const y = edge + row * (height - 2 * edge) / (rows - 1);
+          const face = document.createElement("span");
+          face.className = "face-tile";
+          face.style.left = `${x + (random() - 0.5) * 48}px`;
+          face.style.top = `${y + (random() - 0.5) * 48}px`;
+          face.style.width = `${(compact ? 78 : 100) + random() * (compact ? 32 : 50)}px`;
+          face.style.setProperty("--tilt", `${(random() - 0.5) * 88}deg`);
+          faces.appendChild(face);
+        }
+      }
+
+      faceLayer.replaceChildren(faces);
+    }
+
+    new ResizeObserver(arrangeFaces).observe(faceLayer);
   </script>
   <main class="page">
     <header class="bio">
