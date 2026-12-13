@@ -61,14 +61,15 @@ body {
 }
 .sticker-photo {
   border-radius: 50%;
-  background: #503a32;
+  background: #fff;
   transform-origin: bottom left;
 }
 .sticker-photo::before {
   content: "";
   border-radius: 50%;
   background: url("images/smile-face.webp") right top / 123% 123% no-repeat;
-  filter: saturate(1.4) brightness(1.13);
+  filter: saturate(.98) brightness(1.09);
+  opacity: .8;
   transform: rotate(var(--sticker-tilt));
 }
 .sticker-photo::after {
